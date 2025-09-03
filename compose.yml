@@ -7,11 +7,9 @@ services:
       context: ./backend
       dockerfile: ./Dockerfile.dev
     ports:
-      - 8000:8000
+      - 5001:5001
     volumes:
-      - type: bind
-        source: "./backend"
-        target: "/var/www"
+      - ./backend:/var/www
     networks:
       - dev_fastapi_nextjs_template_network
 
@@ -63,7 +61,7 @@ services:
     tty: true
     command: pnpm run dev
     volumes:
-      - ./:/var/www
+      - ./frontend:/var/www
     ports:
       - "8000:8000"
     networks:

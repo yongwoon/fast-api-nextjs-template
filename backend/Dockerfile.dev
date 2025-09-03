@@ -1,0 +1,30 @@
+FROM python:3.12-alpine
+
+ENV POETRY_VERSION=2.1.4
+
+RUN apk update \
+  && apk add --no-cache bash vim openssh curl git
+
+RUN mkdir -p /var/www
+WORKDIR /var/www
+
+RUN pip install --upgrade pip \
+  && pip install --upgrade setuptools
+
+COPY . .
+
+EXPOSE 8000
+
+# ========== Poetry ==========================
+RUN pip install "poetry==$POETRY_VERSION"
+RUN poetry config virtualenvs.create false
+
+WORKDIR /var/www
+COPY . .
+
+# COPY pyproject.toml poetry.lock ./
+# RUN poetry config virtualenvs.in-project true
+# RUN poetry install --no-root
+
+
+# CMD ["poetry", "run", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "5001", "--reload"]
